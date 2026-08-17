@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinos Increíbles · Viajes</title>
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            border-bottom: 2px solid #dce4ec;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #0b4f6c, #2b7a9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(11, 79, 108, 0.15);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-top: 0.3rem;
+        }
+
+        /* Búsqueda y filtros */
+        .search-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+            border: 1px solid #cbd5e1;
+            transition: 0.25s ease;
+            flex: 1 1 300px;
+            max-width: 500px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .search-box:focus-within {
+            border-color: #2b7a9e;
+            box-shadow: 0 0 0 4px rgba(43, 122, 158, 0.15);
+        }
+
+        .search-box i {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            color: #0f172a;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        .search-box button {
+            background: #2b7a9e;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .search-box button:hover {
+            background: #1f5f7a;
+            transform: scale(1.02);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .filter-btn.active {
+            background: #2b7a9e;
+            border-color: #2b7a9e;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .filter-btn.active:hover {
+            background: #1f5f7a;
+        }
+
+        /* Grid de tarjetas */
+        .destinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .destino-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.25s ease;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .destino-card:hover {
+            transform: translateY(-6px);
+            border-color: #2b7a9e;
+            box-shadow: 0 14px 30px rgba(43, 122, 158, 0.12);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .card-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .card-header .pais {
+            background: #eef2f6;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+        }
+
+        .card-body {
+            padding: 0.5rem 1.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .card-body .continente {
+            display: inline-block;
+            background: #dbeafe;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e4b6a;
+            margin-bottom: 0.7rem;
+            letter-spacing: 0.3px;
+        }
+
+        .card-body p {
+            color: #334155;
+            font-size: 0.95rem;
+            margin: 0.5rem 0;
+        }
+
+        .card-body .highlight {
+            color: #0b4f6c;
+            font-weight: 600;
+        }
+
+        .card-footer {
+            padding: 0.8rem 1.5rem 1.5rem;
+            border-top: 1px solid #eef2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-footer .emoji {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .card-footer .data-link {
+            color: #2b7a9e;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-bottom: 1px dotted transparent;
+            transition: 0.15s;
+        }
+
+        .card-footer .data-link:hover {
+            border-bottom-color: #2b7a9e;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #64748b;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1.5rem 0;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .footer-note i {
+            color: #2b7a9e;
+            margin: 0 4px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .search-box {
+                flex-wrap: wrap;
+                background: transparent;
+                border: none;
+                padding: 0;
+                gap: 0.5rem;
+                max-width: 100%;
+            }
+            .search-box input {
+                background: #ffffff;
+                border-radius: 40px;
+                padding: 0.8rem 1.5rem;
+                border: 1px solid #cbd5e1;
+            }
+            .search-box button {
+                width: 100%;
+                border-radius: 40px;
+            }
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌍 Destinos Increíbles</h1>
+        <p>Los lugares más fascinantes del planeta · historia y curiosidades</p>
+    </header>
+
+    <div class="search-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar destino..." />
+            <button id="searchBtn"><i class="fas fa-arrow-right"></i> Buscar</button>
+        </div>
+        <div class="filter-buttons" id="filterContainer">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="america">América</button>
+            <button class="filter-btn" data-filter="europa">Europa</button>
+            <button class="filter-btn" data-filter="asia">Asia</button>
+            <button class="filter-btn" data-filter="africa">África</button>
+            <button class="filter-btn" data-filter="oceania">Oceanía</button>
+        </div>
+    </div>
+
+    <div class="destinos-grid" id="destinosGrid"></div>
+
+    <div class="footer-note">
+        <i class="fas fa-plane"></i> Inspírate para tu próximo viaje · datos y curiosidades <i class="fas fa-globe-americas"></i>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Base de datos de destinos
+        const destinosData = [
+            {
+                id: 1,
+                nombre: "Machu Picchu",
+                pais: "Perú",
+                continente: "america",
+                descripcion: "Ciudadela inca enclavada en los Andes. Maravilla del mundo y símbolo de la ingeniería precolombina.",
+                curiosidad: "Fue redescubierta en 1911 por el explorador Hiram Bingham.",
+                emoji: "🏔️"
+            },
+            {
+                id: 2,
+                nombre: "París",
+                pais: "Francia",
+                continente: "europa",
+                descripcion: "La ciudad de la luz, famosa por la Torre Eiffel, el Louvre y sus cafés. Epicentro cultural y romántico.",
+                curiosidad: "La Torre Eiffel fue construida para la Exposición Universal de 1889.",
+                emoji: "🗼"
+            },
+            {
+                id: 3,
+                nombre: "Kioto",
+                pais: "Japón",
+                continente: "asia",
+                descripcion: "Antigua capital imperial, llena de templos, jardines zen y tradición. Destino para amantes de la cultura japonesa.",
+                curiosidad: "Kioto tiene más de 1.600 templos budistas y 400 santuarios sintoístas.",
+                emoji: "⛩️"
+            },
+            {
+                id: 4,
+                nombre: "Cataratas del Iguazú",
+                pais: "Argentina/Brasil",
+                continente: "america",
+                descripcion: "Impresionante sistema de cascadas en la selva subtropical. Una de las maravillas naturales del mundo.",
+                curiosidad: "Tiene 275 saltos y el más alto mide 82 metros.",
+                emoji: "💧"
+            },
+            {
+                id: 5,
+                nombre: "Roma",
+                pais: "Italia",
+                continente: "europa",
+                descripcion: "Ciudad eterna con 2.800 años de historia. El Coliseo, el Vaticano y sus ruinas milenarias.",
+                curiosidad: "El Coliseo podía albergar hasta 50.000 espectadores.",
+                emoji: "🏛️"
+            },
+            {
+                id: 6,
+                nombre: "Gran Barrera de Coral",
+                pais: "Australia",
+                continente: "oceania",
+                descripcion: "El sistema de arrecifes más grande del mundo, visible desde el espacio. Paraíso del buceo.",
+                curiosidad: "Tiene una extensión de más de 2.300 kilómetros.",
+                emoji: "🐠"
+            },
+            {
+                id: 7,
+                nombre: "Petra",
+                pais: "Jordania",
+                continente: "asia",
+                descripcion: "Ciudad esculpida en roca por los nabateos. Famosa por el Tesoro y su sistema hidráulico.",
+                curiosidad: "Fue elegida como una de las nuevas 7 maravillas del mundo.",
+                emoji: "🏜️"
+            },
+            {
+                id: 8,
+                nombre: "Isla de Pascua",
+                pais: "Chile",
+                continente: "america",
+                descripcion: "Territorio chileno en medio del Pacífico, célebre por sus moáis, estatuas monumentales.",
+                curiosidad: "Hay más de 900 moáis, algunos de hasta 82 toneladas.",
+                emoji: "🗿"
+            },
+            {
+                id: 9,
+                nombre: "Montaña de la Mesa",
+                pais: "Sudáfrica",
+                continente: "africa",
+                descripcion: "Meseta plana que domina Ciudad del Cabo. Icono geológico y punto de biodiversidad.",
+                curiosidad: "Su cima está cubierta de nubes la mayoría del año.",
+                emoji: "⛰️"
+            },
+            {
+                id: 10,
+                nombre: "Angkor Wat",
+                pais: "Camboya",
+                continente: "asia",
+                descripcion: "El complejo religioso más grande del mundo, joya del imperio jemer. Simbolismo cósmico.",
+                curiosidad: "Fue construido en el siglo XII y dedicado a Vishnú.",
+                emoji: "🛕"
+            },
+            {
+                id: 11,
+                nombre: "Fiordos Noruegos",
+                pais: "Noruega",
+                continente: "europa",
+                descripcion: "Profundos valles glaciares rodeados de montañas. Paisajes dramáticos y naturaleza pura.",
+                curiosidad: "El fiordo de Geiranger es Patrimonio de la Humanidad.",
+                emoji: "⛵"
+            },
+            {
+                id: 12,
+                nombre: "Desierto del Sáhara",
+                pais: "Varios países",
+                continente: "africa",
+                descripcion: "El desierto cálido más grande del mundo, con dunas majestuosas y oasis escondidos.",
+                curiosidad: "Cubre más de 9 millones de km², casi todo el norte de África.",
+                emoji: "☀️"
+            }
+        ];
+
+        const grid = document.getElementById('destinosGrid');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const filterContainer = document.getElementById('filterContainer');
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderDestinos(filter = 'all', search = '') {
+            let filtered = destinosData;
+
+            if (filter !== 'all') {
+                filtered = filtered.filter(d => d.continente === filter);
+            }
+
+            if (search.trim() !== '') {
+                const term = search.trim().toLowerCase();
+                filtered = filtered.filter(d =>
+                    d.nombre.toLowerCase().includes(term) ||
+                    d.pais.toLowerCase().includes(term) ||
+                    d.descripcion.toLowerCase().includes(term) ||
+                    d.curiosidad.toLowerCase().includes(term)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>No encontramos destinos con esos criterios.</p>
+                        <p style="font-size:0.9rem; margin-top:0.5rem;">¡Prueba con otro filtro o búsqueda!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(d => {
+                html += `
+                    <div class="destino-card" data-id="${d.id}">
+                        <div class="card-header">
+                            <h2>${d.nombre}</h2>
+                            <span class="pais">${d.pais}</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="continente">${d.continente.charAt(0).toUpperCase() + d.continente.slice(1)}</span>
+                            <p>${d.descripcion}</p>
+                            <p><span class="highlight"><i class="fas fa-lightbulb" style="margin-right:4px;"></i>Curiosidad:</span> ${d.curiosidad}</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="emoji">${d.emoji}</span>
+                            <a href="#" class="data-link" onclick="alert('Más información sobre ${d.nombre} (${d.pais})')"><i class="fas fa-info-circle"></i> + datos</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function updateUI() {
+            renderDestinos(currentFilter, currentSearch);
+        }
+
+        // Filtros
+        filterContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            const filter = btn.dataset.filter;
+            if (!filter) return;
+
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            currentFilter = filter;
+            updateUI();
+        });
+
+        // Búsqueda
+        function handleSearch() {
+            currentSearch = searchInput.value;
+            updateUI();
+        }
+
+        searchBtn.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') handleSearch();
+        });
+
+        // Inicializar
+        renderDestinos('all', '');
+    })();
+</script>
+</body>
+</html>

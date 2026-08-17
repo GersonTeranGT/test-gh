@@ -1,0 +1,36 @@
+name: Despliegue a DockerHub
+
+# se ejecuta al hacer un push a la rama master
+on:
+  push:
+    branches: [master]
+
+
+# CONFIGURAR LOS PASOS
+jobs:
+  desplegar:
+    name: Contruir de publicar imagen
+    runs-on: ubuntu-latest
+
+    # dETALLAR LOS PASOS
+    steps:
+      # Paso 1: dESCARGAR EL CODIGO DEL REPOSITORIO
+      - name: Obtener codigo fuente
+        uses: actions/checkout@v4
+
+      # Paso 2: autenticarse en dockerhub con token
+      - name: Iniciar sesion en DockerHub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      
+      # Paso 3: Compilar la imagen y subir automaticamente
+      - name: Compilar y subir imagen a DockerHub
+        uses: docker/build-push-action@v4
+
+        push: true
+        tags: |
+          ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
+          ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:${{github.sha}}
+        
