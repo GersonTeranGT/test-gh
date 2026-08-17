@@ -28,9 +28,9 @@ jobs:
       # Paso 3: Compilar la imagen y subir automaticamente
       - name: Compilar y subir imagen a DockerHub
         uses: docker/build-push-action@v4
-
-        push: true
-        tags: |
-          ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
-          ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:${{github.sha}}
+        with:
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:latest
+            ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}:${{github.sha}}
         
